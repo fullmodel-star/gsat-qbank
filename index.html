@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fullmodel-star.github.io/cap-qbank/?exam=gsat">
+<meta name="theme-color" content="#141E2B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>學測英語題庫已搬家 → 英語歷屆題庫</title>
+<!-- 916 搬家頁（2026-12-22 做，學測 2027-01 考完才上線）。
+     916 已併入 915「英語歷屆題庫」（../cap-qbank/），學測模式直接讀同網域的 gsat_qb_v1，所以不必帶資料，只要轉址。
+     網址的 #（例如家長後台設定 #sync=…）與 ?hub= 原樣帶過去。不寫死網域：github.io 與合併站都用相對路徑。 -->
+<script>
+(function(){
+  /* 入口來源 ?hub= 一起帶過去（915 自己有白名單檢查，不合法的會忽略）；# 原樣帶（家長後台 #sync= 由 915 整組驗證後才採用） */
+  var hub=null; try{hub=new URLSearchParams(location.search).get('hub')}catch(e){}
+  var to='../cap-qbank/?exam=gsat'+(hub?'&hub='+encodeURIComponent(hub):'')+(location.hash||'');
+  try{localStorage.setItem('engqb_exam','gsat')}catch(e){}
+  var standalone=false; try{standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+  window.__TO=to;
+  /* 已安裝成 App 的：先讓說明停 2.5 秒，看得到「請改裝新的」；一般網頁直接轉 */
+  if(standalone) setTimeout(function(){location.replace(to)},2500); else location.replace(to);
+})();
+</script>
+<style>
+  :root{color-scheme:light dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F3EC;color:#14191E;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  @media (prefers-color-scheme:dark){body{background:#141E2B;color:#EEF3F6}}
+  main{max-width:440px;padding:28px 22px;text-align:center;line-height:1.75}
+  h1{font-size:1.3rem;margin:0 0 10px}
+  p{margin:8px 0;font-size:1rem}
+  a.btn{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#1E6E8C;color:#fff;text-decoration:none;font-weight:700}
+  small{display:block;margin-top:14px;opacity:.75;font-size:.85rem}
+</style>
+<main>
+  <h1>學測英語題庫已搬家</h1>
+  <p>現在和會考題庫合在一起，叫「<b>英語歷屆題庫</b>」，上方可切換「會考｜學測」。</p>
+  <p>你在這裡的作答紀錄、錯題、收藏都會接著用，不用重來。</p>
+  <a class="btn" id="go" href="../cap-qbank/?exam=gsat">前往英語歷屆題庫</a>
+  <small>如果你把學測英語題庫裝在手機桌面，可以到新網址再「加入主畫面」，舊圖示之後可以移除。</small>
+</main>
+<script>try{document.getElementById('go').href=window.__TO}catch(e){}</script>
+</html>
